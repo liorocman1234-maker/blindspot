@@ -902,6 +902,21 @@ ${series}<p style="${P}">ליאור</p>
 </html>`;
   }
 
+  function trackFunnel(step) {
+    try {
+      if (!ZAPIER_WEBHOOK || ZAPIER_WEBHOOK.includes('PASTE')) return;
+      var k = 'bs_fn_' + step;
+      try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+      var src = '';
+      try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
+      fetch(ZAPIER_WEBHOOK, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ event: 'funnel', step: step, src: src })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function sendToZapier(payload) {
     if (!ZAPIER_WEBHOOK || ZAPIER_WEBHOOK.includes('PASTE')) return;
     fetch(ZAPIER_WEBHOOK, {
@@ -930,7 +945,7 @@ ${series}<p style="${P}">ליאור</p>
 
   /* ═══ ACTIONS ═══ */
   function startQuiz() { state.screen='quiz'; state.currentQ=0; render();
-    try { if (typeof fbq==='function') fbq('trackCustom','QuizStart'); } catch(e) {} }
+    try { if (typeof fbq==='function') fbq('trackCustom','QuizStart'); } catch(e) {} trackFunnel('start'); }
 
   let _t=null;
   function selectOption(idx) {
@@ -943,7 +958,7 @@ ${series}<p style="${P}">ליאור</p>
   function nextQuestion() {
     if (state.answers[state.currentQ]===undefined) return;
     if (state.currentQ < QUESTIONS.length-1) { state.currentQ++;
-      if (state.currentQ === Math.floor(QUESTIONS.length/2)) { try { if (typeof fbq==='function') fbq('trackCustom','QuizHalf'); } catch(e) {} } }
+      if (state.currentQ === Math.floor(QUESTIONS.length/2)) { try { if (typeof fbq==='function') fbq('trackCustom','QuizHalf'); } catch(e) {} trackFunnel('half'); } }
     else state.screen='lead';
     render();
   }
@@ -996,6 +1011,7 @@ ${series}<p style="${P}">ליאור</p>
   }
 
   render();
+  trackFunnel('visit');
   </script>
 </body>
 </html>
