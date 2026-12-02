@@ -1003,6 +1003,7 @@ ${series}<p style="${P}">ליאור</p>
       score_R:       state.scores.R,
       email_subject: 'הדפוס שלך בדייטים: התוצאה מהשאלון',
       consent:       consent ? 'כן' : 'לא',
+      utm_source:    (function () { try { return new URLSearchParams(location.search).get('utm_source') || 'ישיר'; } catch (e) { return 'ישיר'; } })(),
       email_html:    buildEmailHtml(state.profile, state.userName, state.scores, consent)
     };
     sendToZapier(leadPayload);
