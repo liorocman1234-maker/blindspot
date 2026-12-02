@@ -249,22 +249,22 @@
 
   /* ═══ DATA ═══ */
   const QUESTIONS = [
-    { id: 1,  text: 'אני לא רוצה לצאת לדייט שני עם מישהו/י אם אני לא מרגיש/ה את הניצוץ כבר במפגש הראשון.', bucket: 'R' },
+    { id: 1,  text: 'אני לא רוצה לצאת לדייט שני עם מישהו אם אני לא מרגישה את הניצוץ כבר במפגש הראשון.', bucket: 'R' },
     { id: 2,  text: 'כשאני בדייט, עוברת לי בראש המחשבה: "האם האדם הזה בכלל עומד בסטנדרטים שלי?"', bucket: 'M' },
-    { id: 3,  text: 'אני אהיה מוכן/ה לדייטינג רק אחרי שאשפר את עצמי (למשל: ארד במשקל או ארגיש יציב/ה יותר כלכלית).', bucket: 'H' },
+    { id: 3,  text: 'אני אהיה מוכנה לדייטינג רק אחרי שאשפר את עצמי (למשל: ארד במשקל או ארגיש יציבה יותר כלכלית).', bucket: 'H' },
     { id: 4,  text: 'חשוב לי שיהיה לנו סיפור היכרות רומנטי מהסרטים ("איך נפגשנו").', bucket: 'R' },
-    { id: 5,  text: 'אני תמיד קורא/ת ביקורות והמלצות לפני שאני עושה קנייה משמעותית.', bucket: 'M' },
+    { id: 5,  text: 'אני תמיד קוראת ביקורות והמלצות לפני שאני עושה קנייה משמעותית.', bucket: 'M' },
     { id: 6,  text: 'פשוט אין לי זמן לדייטים כרגע.', bucket: 'H' },
-    { id: 7,  text: 'אני מאמין/ה שיש שם בחוץ מישהו מושלם עבורי, פשוט עדיין לא פגשתי אותו/ה.', bucket: 'R' },
-    { id: 8,  text: 'לפני שאני מקבל/ת החלטה, אני נוטה להתלבט הלוך ושוב ולשקול כל אופציה אפשרית.', bucket: 'M' },
-    { id: 9,  text: 'חברים שלי אומרים לי שאני צריך/ה להתאמץ יותר ו"לצאת לשוק".', bucket: 'H' },
+    { id: 7,  text: 'אני מאמינה שיש שם בחוץ מישהו מושלם עבורי, פשוט עדיין לא פגשתי אותו.', bucket: 'R' },
+    { id: 8,  text: 'לפני שאני מקבלת החלטה, אני נוטה להתלבט הלוך ושוב ולשקול כל אופציה אפשרית.', bucket: 'M' },
+    { id: 9,  text: 'חברים שלי אומרים לי שאני צריכה להתאמץ יותר ו"לצאת לשוק".', bucket: 'H' },
     { id: 10, text: 'אפליקציות מרגישות לי לא רומנטיות, כי אני רוצה לפגוש את האדם שלי בצורה טבעית וספונטנית יותר.', bucket: 'R' },
-    { id: 11, text: 'אני מתגאה בזה שאני לעולם לא מתפשר/ת.', bucket: 'M' },
-    { id: 12, text: 'אני כמעט ולא יוצא/ת לדייטים.', bucket: 'H' },
-    { id: 13, text: 'אני לא מאמין/ה שניצוץ יכול להתפתח עם הזמן. או שזה שם על ההתחלה, או שלא.', bucket: 'R' },
-    { id: 14, text: 'אני אדע שמצאתי את האדם הנכון רק כשהתחושה לגביו/ה תהיה של 100% ביטחון וודאות.', bucket: 'M' },
-    { id: 15, text: 'אם אני רוצה למשוך את האדם הכי טוב שיש, אני קודם כל חייב/ת להפוך לגרסה הכי טובה של עצמי.', bucket: 'H' },
-    { id: 17, text: 'חברים שלי חושבים שאני בררן/ית מדי.', bucket: 'M' },
+    { id: 11, text: 'אני מתגאה בזה שאני לעולם לא מתפשרת.', bucket: 'M' },
+    { id: 12, text: 'אני כמעט ולא יוצאת לדייטים.', bucket: 'H' },
+    { id: 13, text: 'אני לא מאמינה שניצוץ יכול להתפתח עם הזמן. או שזה שם על ההתחלה, או שלא.', bucket: 'R' },
+    { id: 14, text: 'אני אדע שמצאתי את האדם הנכון רק כשהתחושה לגביו תהיה של 100% ביטחון וודאות.', bucket: 'M' },
+    { id: 15, text: 'אם אני רוצה למשוך את האדם הכי טוב שיש, אני קודם כל חייבת להפוך לגרסה הכי טובה של עצמי.', bucket: 'H' },
+    { id: 17, text: 'חברים שלי חושבים שאני בררנית מדי.', bucket: 'M' },
   ];
 
   const OPTIONS = [
@@ -476,6 +476,10 @@
                  oninput="state.userEmail=this.value"/>
           <p id="emailError" class="text-red-500 text-xs mt-1.5 text-right hidden">נא להזין כתובת מייל תקינה</p>
         </div>
+        <label class="flex items-start gap-2 text-right" style="cursor:pointer;font-size:14px;line-height:1.5;color:#3a4157">
+          <input type="checkbox" id="consentInput" style="margin-top:4px;width:18px;height:18px;flex-shrink:0;accent-color:#171F35"/>
+          <span>כן, אני רוצה לקבל ממך עוד כמה מיילים קצרים, עם תרגיל בכל אחד והזמנה לשיחה אישית. אפשר להסיר בכל רגע.</span>
+        </label>
       </div>
 
       <button class="cta-btn w-full" onclick="submitLead()">
@@ -486,6 +490,9 @@
           <polyline points="9 18 15 12 9 6"/>
         </svg>
       </button>
+      <p class="text-right" style="margin-top:12px;font-size:12px;line-height:1.5;color:rgba(23,31,53,0.6)">
+        המייל והתשובות שלך נשמרים אצלי כדי לשלוח לך את התוצאה, לפי <a href="https://liorochman.com/privacy-policy.html" target="_blank" rel="noopener" style="color:#171F35;text-decoration:underline">מדיניות הפרטיות</a>. לא חובה למסור, אבל בלי מייל אין לי לאן לשלוח את התוצאה.
+      </p>
     </div>`;
   }
 
@@ -628,7 +635,7 @@
   function bookClick(placement) {
     try {
       if (typeof fbq === 'function') {
-        fbq('track', 'Schedule', { content_name:'blindspot_call', profile: state.profile, placement, variant: VARIANT.id });
+        fbq('track', 'Schedule', { content_name:'blindspot_call', placement, variant: VARIANT.id });
       }
     } catch (e) {}
     try {
@@ -981,8 +988,10 @@ ${series}<p style="${P}">ליאור</p>
     state.userName  = document.getElementById('nameInput').value.trim();
     state.scores    = calcScores();
     state.profile   = determineProfile(state.scores);
+    const consentEl = document.getElementById('consentInput');
+    const consent   = !!(consentEl && consentEl.checked);
 
-    const profileNames = { M:'הממקסם', H:'המהסס', R:'הרומנטיקן' };
+    const profileNames = { M:'הממקסמת', H:'המהססת', R:'הרומנטיקנית' };
     const leadPayload = {
       timestamp:     new Date().toISOString(),
       name:          state.userName,
@@ -993,12 +1002,14 @@ ${series}<p style="${P}">ליאור</p>
       score_H:       state.scores.H,
       score_R:       state.scores.R,
       email_subject: 'הדפוס שלך בדייטים: התוצאה מהשאלון',
-      email_html:    buildEmailHtml(state.profile, state.userName, state.scores, true)
+      consent:       consent ? 'כן' : 'לא',
+      email_html:    buildEmailHtml(state.profile, state.userName, state.scores, consent)
     };
     sendToZapier(leadPayload);
-    sendToZapierFollowup(leadPayload);
+    /* series (MailerLite) only for those who ticked the box themselves (privacy, 2.12) */
+    if (consent) sendToZapierFollowup(leadPayload);
     if (typeof fbq === 'function') {
-      fbq('track', 'Lead', { content_name: 'blindspots_quiz', profile: state.profile });
+      fbq('track', 'Lead', { content_name: 'blindspots_quiz' });
     }
 
     state.screen = 'loading';
@@ -1013,5 +1024,15 @@ ${series}<p style="${P}">ליאור</p>
   render();
   trackFunnel('visit');
   </script>
+<div id="cookieNote" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#171F35;color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;direction:rtl;text-align:right">
+  <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between">
+    <span>האתר משתמש בעוגיות ובפיקסל של Meta כדי למדוד כניסות. פרטים ב<a href="https://liorochman.com/privacy-policy.html" target="_blank" rel="noopener" style="color:#E2C374;text-decoration:underline">מדיניות הפרטיות</a>.</span>
+    <button type="button" onclick="hideCookieNote()" style="flex-shrink:0;background:#E2C374;color:#171F35;font-weight:700;border:0;border-radius:8px;padding:6px 14px;cursor:pointer">הבנתי</button>
+  </div>
+</div>
+<script>
+  function hideCookieNote(){ var n=document.getElementById('cookieNote'); if(n) n.style.display='none'; try{ localStorage.setItem('cookie_note_ok','1'); }catch(e){} }
+  (function(){ var ok=null; try{ ok=localStorage.getItem('cookie_note_ok'); }catch(e){} if(!ok){ var n=document.getElementById('cookieNote'); if(n) n.style.display='block'; } })();
+</script>
 </body>
 </html>
