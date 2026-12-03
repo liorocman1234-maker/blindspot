@@ -642,7 +642,7 @@
       fetch(ZAPIER_WEBHOOK, {
         method: 'POST', mode: 'no-cors', keepalive: true,
         headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ event: 'book_click', email: state.userEmail, profile: state.profile, placement })
+        body: JSON.stringify({ event: 'book_click', email: state.userEmail, profile: state.profile, placement, src: bsSrc() })
       }).catch(() => {});
     } catch (e) {}
   }
@@ -911,13 +911,46 @@ ${series}<p style="${P}">ליאור</p>
 </html>`;
   }
 
+  /* where did she come from (3.12): utm_source if present, else in-app browser / referrer.
+     Lior's own devices: open the quiz once with ?me=1 (or any utm_source with "test") -> all visits from
+     that browser are tagged test_me and are NOT counted. ?me=0 removes the tag. */
+  function bsSrc() {
+    try { var c = sessionStorage.getItem('bs_src'); if (c) return c; } catch (e) {}
+    var q = null, s = '', me = false;
+    try { q = new URLSearchParams(location.search); s = (q.get('utm_source') || '').trim(); } catch (e) {}
+    try {
+      if (q && q.get('me') === '1') localStorage.setItem('bs_me', '1');
+      if (q && q.get('me') === '0') localStorage.removeItem('bs_me');
+      if (/test/i.test(s)) localStorage.setItem('bs_me', '1');
+      me = localStorage.getItem('bs_me') === '1';
+    } catch (e) { me = /test/i.test(s); }
+    var out;
+    if (me) out = 'test_me';
+    else if (s) out = s;
+    else {
+      var ua = navigator.userAgent || '', ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (/Instagram/i.test(ua) || /instagram\.com$/.test(ref)) out = 'noutm_instagram';
+      else if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) || /facebook\.com$|fb\.me$/.test(ref)) out = 'noutm_facebook';
+      else if (/WhatsApp/i.test(ua) || /whatsapp/.test(ref)) out = 'noutm_whatsapp';
+      else if (/tiktok/i.test(ua) || /tiktok/.test(ref)) out = 'noutm_tiktok';
+      else if (/liorochman\.(com|co\.il)$/.test(ref) && ref.indexOf('blindspot') !== 0) out = 'noutm_site';
+      else if (/google\./.test(ref)) out = 'noutm_google';
+      else if (/chatgpt|openai|perplexity|claude\.ai|gemini/.test(ref)) out = 'noutm_ai';
+      else if (ref && ref.indexOf('blindspot.') !== 0) out = 'noutm_' + ref.split('.').slice(-2, -1)[0];
+      else out = 'noutm_direct';
+    }
+    out = String(out).replace(/[^\w֐-׿\-]/g, '').slice(0, 30) || 'noutm_direct';
+    try { sessionStorage.setItem('bs_src', out); } catch (e) {}
+    return out;
+  }
+
   function trackFunnel(step) {
     try {
       if (!ZAPIER_WEBHOOK || ZAPIER_WEBHOOK.includes('PASTE')) return;
       var k = 'bs_fn_' + step;
       try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
-      var src = '';
-      try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
+      var src = bsSrc();
       fetch(ZAPIER_WEBHOOK, {
         method: 'POST', mode: 'no-cors', keepalive: true,
         headers: { 'Content-Type': 'text/plain' },
@@ -1005,7 +1038,7 @@ ${series}<p style="${P}">ליאור</p>
       score_R:       state.scores.R,
       email_subject: 'הדפוס שלך בדייטים: התוצאה מהשאלון',
       consent:       consent ? 'כן' : 'לא',
-      utm_source:    (function () { try { return new URLSearchParams(location.search).get('utm_source') || 'ישיר'; } catch (e) { return 'ישיר'; } })(),
+      utm_source:    bsSrc(),
       email_html:    buildEmailHtml(state.profile, state.userName, state.scores, consent)
     };
     sendToZapier(leadPayload);
