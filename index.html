@@ -1058,7 +1058,20 @@ ${series}<p style="${P}">ליאור</p>
   }
 
   render();
-  trackFunnel('visit');
+  /* 11.12: count a visit only for a real person. Link scanners (YouTube/Google after saving 6 descriptions on 9.12)
+     opened the quiz 18 times and were counted. Now: skip automated browsers, count only after a first touch/scroll
+     or 4 seconds with the page visible and focused. start/half/lead are unchanged. */
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|inspectiontool|facebookexternalhit|bingpreview|phantom|python|curl|wget/i.test(ua)) return;
+    var done = false, t = null;
+    function go() { if (done) return; done = true; if (t) clearTimeout(t); trackFunnel('visit'); }
+    function tick() { t = null; if (document.visibilityState === 'visible' && (!document.hasFocus || document.hasFocus())) go(); else arm(); }
+    function arm() { if (!done && !t && document.visibilityState === 'visible') t = setTimeout(tick, 4000); }
+    ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, go, { once: true, passive: true }); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') arm(); else if (t) { clearTimeout(t); t = null; } });
+    arm();
+  })();
   </script>
 <div id="cookieNote" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#171F35;color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;direction:rtl;text-align:right">
   <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between">
